@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISL Converter</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="popup-container">
+        <!-- Header -->
+        <div class="popup-header">
+            <div class="header-icon">🤟</div>
+            <div class="header-text">
+                <h1>ISL Converter</h1>
+                <p>Indian Sign Language</p>
+            </div>
+        </div>
+
+        <!-- Status Section -->
+        <div class="status-section">
+            <div class="status-indicator" id="status-indicator">
+                <div class="status-dot" id="status-dot"></div>
+                <span id="status-text">Checking...</span>
+            </div>
+            <div class="platform-info" id="platform-info"></div>
+        </div>
+
+        <!-- Conversion Section -->
+        <div class="conversion-section">
+            <h3>Quick Conversion</h3>
+            <textarea id="text-input" placeholder="Enter text to convert to ISL..." rows="3"></textarea>
+            <button id="convert-btn" class="convert-button">
+                <span>Convert to ISL</span>
+            </button>
+        </div>
+
+        <!-- Results Section -->
+        <div class="results-section" id="results-section" style="display: none;">
+            <h3>ISL Result</h3>
+            <div class="result-content" id="result-content">
+                <!-- Results will be populated here -->
+            </div>
+        </div>
+
+        <!-- History Section -->
+        <div class="history-section">
+            <div class="section-header">
+                <h3>Recent Conversions</h3>
+                <button id="clear-history-btn" class="clear-btn">Clear</button>
+            </div>
+            <div class="history-list" id="history-list">
+                <div class="history-empty">No conversions yet</div>
+            </div>
+        </div>
+
+        <!-- Settings Section -->
+        <div class="settings-section">
+            <div class="setting-item">
+                <label class="switch">
+                    <input type="checkbox" id="auto-convert-toggle" checked>
+                    <span class="slider"></span>
+                </label>
+                <span class="setting-label">Auto-convert transcripts</span>
+            </div>
+            <div class="setting-item">
+                <label class="switch">
+                    <input type="checkbox" id="show-avatar-toggle" checked>
+                    <span class="slider"></span>
+                </label>
+                <span class="setting-label">Show 3D avatar</span>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="popup-footer">
+            <button id="options-btn" class="footer-btn">Settings</button>
+            <button id="help-btn" class="footer-btn">Help</button>
+        </div>
+    </div>
+
+    <script src="lib/three.min.js"></script>
+    <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISL Converter - Settings</title>
+    <link rel="stylesheet" href="options.css">
+</head>
+<body>
+    <div class="options-container">
+        <header class="options-header">
+            <div class="header-icon">🤟</div>
+            <div class="header-text">
+                <h1>ISL Converter Settings</h1>
+                <p>Configure your Indian Sign Language conversion preferences</p>
+            </div>
+        </header>
+
+        <main class="options-main">
+            <!-- API Settings -->
+            <section class="settings-section">
+                <h2>API Configuration</h2>
+                <div class="setting-group">
+                    <label for="api-url">ISL Converter API URL:</label>
+                    <input type="url" id="api-url" placeholder="https://your-api-url.com/api">
+                    <p class="setting-description">
+                        URL of your ISL Converter API endpoint. Leave blank to use default.
+                    </p>
+                </div>
+                <button id="test-connection" class="test-button">Test Connection</button>
+                <div id="connection-status" class="connection-status"></div>
+            </section>
+
+            <!-- Conversion Settings -->
+            <section class="settings-section">
+                <h2>Conversion Settings</h2>
+                
+                <div class="setting-group">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="auto-convert" checked>
+                        <label for="auto-convert">Auto-convert transcripts</label>
+                    </div>
+                    <p class="setting-description">
+                        Automatically convert video transcripts from Udemy and Coursera to ISL.
+                    </p>
+                </div>
+
+                <div class="setting-group">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="show-floating-panel" checked>
+                        <label for="show-floating-panel">Show floating ISL panel</label>
+                    </div>
+                    <p class="setting-description">
+                        Display a floating panel on video pages showing ISL conversions.
+                    </p>
+                </div>
+
+                <div class="setting-group">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="show-avatar" checked>
+                        <label for="show-avatar">Show 3D avatar demonstrations</label>
+                    </div>
+                    <p class="setting-description">
+                        Display 3D avatar demonstrations of ISL signs (requires more resources).
+                    </p>
+                </div>
+            </section>
+
+            <!-- Platform Settings -->
+            <section class="settings-section">
+                <h2>Platform Support</h2>
+                
+                <div class="setting-group">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="enable-udemy" checked>
+                        <label for="enable-udemy">Enable Udemy support</label>
+                    </div>
+                    <p class="setting-description">
+                        Capture and convert transcripts from Udemy video courses.
+                    </p>
+                </div>
+
+                <div class="setting-group">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="enable-coursera" checked>
+                        <label for="enable-coursera">Enable Coursera support</label>
+                    </div>
+                    <p class="setting-description">
+                        Capture and convert transcripts from Coursera video lectures.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Performance Settings -->
+            <section class="settings-section">
+                <h2>Performance</h2>
+                
+                <div class="setting-group">
+                    <label for="conversion-delay">Conversion delay (seconds):</label>
+                    <input type="range" id="conversion-delay" min="1" max="10" value="2" step="1">
+                    <span id="delay-value">2</span>
+                    <p class="setting-description">
+                        Delay before converting new transcript text to avoid too frequent API calls.
+                    </p>
+                </div>
+
+                <div class="setting-group">
+                    <label for="max-history">Maximum history items:</label>
+                    <input type="number" id="max-history" min="10" max="100" value="50">
+                    <p class="setting-description">
+                        Maximum number of conversion history items to store.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Advanced Settings -->
+            <section class="settings-section">
+                <h2>Advanced</h2>
+                
+                <div class="setting-group">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="debug-mode">
+                        <label for="debug-mode">Enable debug mode</label>
+                    </div>
+                    <p class="setting-description">
+                        Enable debug logging for troubleshooting (check browser console).
+                    </p>
+                </div>
+
+                <div class="setting-group">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="save-signml">
+                        <label for="save-signml">Save SignML output</label>
+                    </div>
+                    <p class="setting-description">
+                        Save SignML output in conversion history for compatibility with other tools.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Data Management -->
+            <section class="settings-section">
+                <h2>Data Management</h2>
+                
+                <div class="setting-group">
+                    <button id="export-history" class="action-button">Export History</button>
+                    <button id="import-history" class="action-button">Import History</button>
+                    <p class="setting-description">
+                        Export or import your conversion history as JSON.
+                    </p>
+                </div>
+
+                <div class="setting-group">
+                    <button id="clear-all-data" class="danger-button">Clear All Data</button>
+                    <p class="setting-description">
+                        ⚠️ This will permanently delete all settings and history.
+                    </p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="options-footer">
+            <div class="footer-info">
+                <p>ISL Converter Extension v1.0.0</p>
+                <p>Help make sign language more accessible</p>
+            </div>
+            <div class="footer-actions">
+                <button id="reset-defaults" class="secondary-button">Reset to Defaults</button>
+                <button id="save-settings" class="primary-button">Save Settings</button>
+            </div>
+        </footer>
+    </div>
+
+    <input type="file" id="import-file" accept=".json" style="display: none;">
+    <script src="options.js"></script>
+</body>
+</html>
