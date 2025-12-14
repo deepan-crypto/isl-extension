@@ -13,7 +13,7 @@ chrome.runtime.onInstalled.addListener(() => {
   
   // Set default settings (use local storage for larger data)
   chrome.storage.sync.set({
-    islConverterAPI: islConverterAPI,
+    islConverterAPI: 'local', // No backend, conversion is local
     autoConvert: true,
     showAvatar: true
   });
