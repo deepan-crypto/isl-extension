@@ -1,0 +1,7 @@
+flask
+flask-cors
+spacy
+youtube-transcript-api
+webvtt-py
+pyngrok
+sign-language-translator
