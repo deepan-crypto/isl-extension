@@ -1,64 +1,25 @@
 {
   "manifest_version": 3,
-  "name": "ISL Converter - Learn Sign Language",
-  "description": "Automatically convert Udemy and Coursera video transcripts to Indian Sign Language (ISL) with 3D avatar demonstrations",
-  "version": "1.0.0",
-  "icons": {
-    "16": "icons/icon16.png",
-    "32": "icons/icon32.png",
-    "48": "icons/icon48.png",
-    "128": "icons/icon128.png"
-  },
-  "background": {
-    "service_worker": "background.js"
-  },
+  "name": "ISL AI Translator",
+  "version": "1.0",
+  "permissions": [
+    "activeTab",
+    "scripting", 
+    "storage"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:5000/*", 
+    "https://*.youtube.com/*",
+    "https://*.udemy.com/*",
+    "https://*.coursera.org/*"
+  ],
   "content_scripts": [
     {
-      "matches": [
-        "*://*.udemy.com/*",
-        "*://*.coursera.org/*"
-      ],
-      "js": [
-        "isl-converter.js",
-        "content.js"
-      ],
-      "css": [
-        "content.css"
-      ],
-      "run_at": "document_end"
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
     }
   ],
   "action": {
-    "default_popup": "popup.html",
-    "default_title": "ISL Converter",
-    "default_icon": {
-      "16": "icons/icon16.png",
-      "32": "icons/icon32.png"
-    }
-  },
-  "permissions": [
-    "activeTab",
-    "storage",
-    "scripting",
-    "contextMenus"
-  ],
-  "host_permissions": [
-    "*://*.udemy.com/*",
-    "*://*.coursera.org/*",
-    "https://*/api/*"
-  ],
-  "options_page": "options.html",
-  "web_accessible_resources": [
-    {
-      "resources": [
-        "icons/*",
-        "lib/*",
-        "avatar.js"
-      ],
-      "matches": [
-        "*://*.udemy.com/*",
-        "*://*.coursera.org/*"
-      ]
-    }
-  ]
+    "default_popup": "popup.html"
+  }
 }
