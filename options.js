@@ -1,5 +1,3 @@
-// ISL Converter Extension Options Page Script
-
 class ISLOptions {
   constructor() {
     this.settings = {};
